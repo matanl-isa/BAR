@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 משחק האנגלית של בר - הכנה למבחן! 🌟</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .score-board {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 15px;
+            color: white;
+        }
+
+        .score-item {
+            text-align: center;
+        }
+
+        .score-number {
+            font-size: 2em;
+            font-weight: bold;
+            display: block;
+        }
+
+        .menu-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .menu-btn {
+            padding: 20px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .menu-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .vocab-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .positive-btn {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .negative-btn {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .question-btn {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .writing-btn {
+            background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+        }
+
+        .reading-btn {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #333;
+        }
+
+        .game-area {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-card {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 3px solid #667eea;
+        }
+
+        .question-text {
+            font-size: 1.5em;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .english-text {
+            direction: ltr;
+            text-align: left;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .option-btn {
+            padding: 15px;
+            font-size: 1.1em;
+            border: 2px solid #667eea;
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .option-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .option-btn.correct {
+            background: #43e97b;
+            color: white;
+            border-color: #43e97b;
+        }
+
+        .option-btn.wrong {
+            background: #f5576c;
+            color: white;
+            border-color: #f5576c;
+        }
+
+        .input-answer {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2em;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2em;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .back-btn {
+            padding: 10px 20px;
+            background: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            font-size: 1em;
+        }
+
+        .back-btn:hover {
+            background: #5a6268;
+        }
+
+        .feedback {
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: bold;
+            display: none;
+        }
+
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #c3e6cb;
+        }
+
+        .feedback.wrong {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #f5c6cb;
+        }
+
+        .next-btn {
+            display: none;
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2em;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e9ecef;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .vocab-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin: 10px 0;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s;
+        }
+
+        .vocab-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 3px 10px rgba(102, 126, 234, 0.2);
+        }
+
+        .vocab-english {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #667eea;
+            direction: ltr;
+            text-align: left;
+        }
+
+        .vocab-hebrew {
+            font-size: 1.1em;
+            color: #333;
+        }
+
+        .celebration {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            text-align: center;
+            z-index: 1000;
+            animation: bounce 0.5s;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        .celebration h2 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .stars {
+            font-size: 3em;
+            margin: 20px 0;
+        }
+
+        .hint-box {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            color: #856404;
+        }
+
+        .hint-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 משחק האנגלית של בר 🌟</h1>
+        <p class="subtitle">תתכונן למבחן בדרך הכי כיפית! 🚀</p>
+
+        <div class="score-board">
+            <div class="score-item">
+                <span>🎯 ניקוד</span>
+                <span class="score-number" id="score">0</span>
+            </div>
+            <div class="score-item">
+                <span>⭐ רמה</span>
+                <span class="score-number" id="level">1</span>
+            </div>
+            <div class="score-item">
+                <span>🔥 רצף</span>
+                <span class="score-number" id="streak">0</span>
+            </div>
+        </div>
+
+        <div id="menu" class="menu-buttons">
+            <button class="menu-btn vocab-btn" onclick="startVocabulary()">
+                📚 אוצר מילים<br>Vocabulary
+            </button>
+            <button class="menu-btn positive-btn" onclick="startPositive()">
+                ✅ To Be - חיוב<br>(am, is, are)
+            </button>
+            <button class="menu-btn negative-btn" onclick="startNegative()">
+                ❌ To Be - שלילה<br>(isn't, aren't)
+            </button>
+            <button class="menu-btn question-btn" onclick="startQuestions()">
+                ❓ To Be - שאלות<br>(Questions)
+            </button>
+            <button class="menu-btn writing-btn" onclick="startWriting()">
+                ✍️ כתיבה<br>Writing
+            </button>
+            <button class="menu-btn reading-btn" onclick="startReading()">
+                📖 הבנת הנקרא<br>Reading
+            </button>
+        </div>
+
+        <div id="gameArea" class="game-area"></div>
+    </div>
+
+    <div id="celebration" class="celebration">
+        <h2>🎉 כל הכבוד! 🎉</h2>
+        <div class="stars">⭐⭐⭐</div>
+        <p style="font-size: 1.5em; margin: 20px 0;">השגת <span id="finalScore"></span> נקודות!</p>
+        <button class="submit-btn" onclick="backToMenu()">חזרה לתפריט</button>
+    </div>
+
+    <script>
+        let score = 0;
+        let level = 1;
+        let streak = 0;
+        let currentQuestion = 0;
+        let correctAnswers = 0;
+
+        const vocabulary = [
+            { english: "a hundred", hebrew: "מאה", category: "numbers" },
+            { english: "a lot of", hebrew: "הרבה", category: "quantity" },
+            { english: "about", hebrew: "בערך, על אודות", category: "prepositions" },
+            { english: "age", hebrew: "גיל", category: "personal" },
+            { english: "also", hebrew: "גם", category: "connectors" },
+            { english: "April", hebrew: "אפריל", category: "months" },
+            { english: "August", hebrew: "אוגוסט", category: "months" },
+            { english: "bathroom", hebrew: "חדר אמבטיה", category: "rooms" },
+            { english: "bedroom", hebrew: "חדר שינה", category: "rooms" },
+            { english: "building", hebrew: "בניין", category: "places" },
+            { english: "candy", hebrew: "סוכריה", category: "food" },
+            { english: "card", hebrew: "כרטיס", category: "objects" },
+            { english: "classroom", hebrew: "כיתה", category: "school" },
+            { english: "date", hebrew: "תאריך", category: "time" },
+            { english: "December", hebrew: "דצמבר", category: "months" },
+            { english: "dining room", hebrew: "חדר אוכל", category: "rooms" },
+            { english: "do", hebrew: "לעשות", category: "verbs" },
+            { english: "eighteen", hebrew: "שמונה עשרה", category: "numbers" },
+            { english: "eighty", hebrew: "שמונים", category: "numbers" },
+            { english: "February", hebrew: "פברואר", category: "months" },
+            { english: "flat", hebrew: "דירה", category: "places" },
+            { english: "floor", hebrew: "קומה", category: "building" },
+            { english: "forty", hebrew: "ארבעים", category: "numbers" },
+            { english: "fourteen", hebrew: "ארבעה עשרה", category: "numbers" },
+            { english: "give", hebrew: "לתת", category: "verbs" },
+            { english: "guitar", hebrew: "גיטרה", category: "music" },
+            { english: "hear", hebrew: "לשמוע", category: "verbs" },
+            { english: "her", hebrew: "שלה", category: "pronouns" },
+            { english: "hobby", hebrew: "תחביב", category: "activities" },
+            { english: "I'm sorry", hebrew: "אני מצטער", category: "phrases" },
+            { english: "Israel", hebrew: "ישראל", category: "places" },
+            { english: "January", hebrew: "ינואר", category: "months" },
+            { english: "July", hebrew: "יולי", category: "months" },
+            { english: "June", hebrew: "יוני", category: "months" },
+            { english: "kick", hebrew: "לבעוט", category: "verbs" },
+            { english: "like", hebrew: "כמו, לאהוב", category: "verbs" },
+            { english: "March", hebrew: "מרץ", category: "months" },
+            { english: "market", hebrew: "שוק", category: "places" },
+            { english: "May", hebrew: "מאי", category: "months" },
+            { english: "nineteen", hebrew: "תשע עשרה", category: "numbers" },
+            { english: "ninety", hebrew: "תשעים", category: "numbers" },
+            { english: "month", hebrew: "חודש", category: "time" },
+            { english: "October", hebrew: "אוקטובר", category: "months" },
+            { english: "November", hebrew: "נובמבר", category: "months" },
+            { english: "other", hebrew: "אחר", category: "adjectives" },
+            { english: "outside", hebrew: "בחוץ", category: "places" },
+            { english: "piano", hebrew: "פסנתר", category: "music" },
+            { english: "play", hebrew: "לשחק", category: "verbs" },
+            { english: "present", hebrew: "מתנה, הווה", category: "objects" },
+            { english: "pretty", hebrew: "יפה", category: "adjectives" },
+            { english: "ready", hebrew: "מוכן", category: "adjectives" },
+            { english: "reach", hebrew: "להגיע", category: "verbs" },
+            { english: "same", hebrew: "אותו דבר", category: "adjectives" },
+            { english: "sell", hebrew: "למכור", category: "verbs" },
+            { english: "September", hebrew: "ספטמבר", category: "months" },
+            { english: "seventy", hebrew: "שבעים", category: "numbers" },
+            { english: "sixteen", hebrew: "שש עשרה", category: "numbers" },
+            { english: "sixty", hebrew: "שישים", category: "numbers" },
+            { english: "song", hebrew: "שיר", category: "music" },
+            { english: "soon", hebrew: "בקרוב", category: "time" },
+            { english: "special", hebrew: "מיוחד", category: "adjectives" },
+            { english: "student", hebrew: "תלמיד/ה", category: "school" },
+            { english: "study", hebrew: "ללמוד", category: "verbs" },
+            { english: "sweet", hebrew: "מתוק", category: "adjectives" },
+            { english: "teach", hebrew: "ללמד", category: "verbs" },
+            { english: "then", hebrew: "אז", category: "time" },
+            { english: "their", hebrew: "שלהם", category: "pronouns" },
+            { english: "thirteen", hebrew: "שלוש עשרה", category: "numbers" },
+            { english: "thirty", hebrew: "שלושים", category: "numbers" },
+            { english: "throw", hebrew: "לזרוק", category: "verbs" },
+            { english: "till", hebrew: "עד", category: "prepositions" },
+            { english: "twenty", hebrew: "עשרים", category: "numbers" },
+            { english: "wait", hebrew: "לחכות", category: "verbs" },
+            { english: "Image", hebrew: "תמונה", category: "objects" },
+            { english: "year", hebrew: "שנה", category: "time" },
+            { english: "toilet", hebrew: "שירותים", category: "rooms" }
+        ];
+
+        function updateScore(points) {
+            score += points;
+            document.getElementById('score').textContent = score;
+            
+            if (score >= level * 100) {
+                level++;
+                document.getElementById('level').textContent = level;
+                showMessage('🎊 עלית רמה! 🎊', 'correct');
+            }
+        }
+
+        function updateStreak(correct) {
+            if (correct) {
+                streak++;
+                if (streak % 5 === 0) {
+                    updateScore(50);
+                    showMessage(`🔥 רצף מדהים של ${streak}! בונוס 50 נקודות! 🔥`, 'correct');
+                }
+            } else {
+                streak = 0;
+            }
+            document.getElementById('streak').textContent = streak;
+        }
+
+        function showMessage(message, type) {
+            const feedback = document.createElement('div');
+            feedback.className = `feedback ${type}`;
+            feedback.textContent = message;
+            feedback.style.display = 'block';
+            document.getElementById('gameArea').prepend(feedback);
+            setTimeout(() => feedback.remove(), 3000);
+        }
+
+        function shuffle(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function startVocabulary() {
+            document.getElementById('menu').style.display = 'none';
+            const gameArea = document.getElementById('gameArea');
+            gameArea.style.display = 'block';
+            
+            const shuffledVocab = shuffle([...vocabulary]).slice(0, 10);
+            currentQuestion = 0;
+            correctAnswers = 0;
+
+            function showVocabQuestion() {
+                if (currentQuestion >= shuffledVocab.length) {
+                    showCelebration();
+                    return;
+                }
+
+                const word = shuffledVocab[currentQuestion];
+                const otherWords = vocabulary.filter(w => w.hebrew !== word.hebrew);
+                const wrongAnswers = shuffle(otherWords).slice(0, 3);
+                const allOptions = shuffle([word, ...wrongAnswers]);
+
+                gameArea.innerHTML = `
+                    <button class="back-btn" onclick="backToMenu()">⬅ חזרה</button>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${(currentQuestion / shuffledVocab.length) * 100}%">
+                            ${currentQuestion} / ${shuffledVocab.length}
+                        </div>
+                    </div>
+                    <div class="question-card">
+                        <div class="hint-box">
+                            <div class="hint-title">💡 רמז</div>
+                            קטגוריה: ${getCategoryName(word.category)}
+                        </div>
+                        <div class="question-text english-text">${word.english}</div>
+                        <p style="text-align: center; color: #666; margin: 10px 0;">מה המשמעות של המילה?</p>
+                        <div class="options">
+                            ${allOptions.map(opt => `
+                                <button class="option-btn" onclick="checkVocab('${opt.hebrew}', '${word.hebrew}')">${opt.hebrew}</button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            showVocabQuestion();
+            window.checkVocab = function(selected, correct) {
+                const buttons = document.querySelectorAll('.option-btn');
+                buttons.forEach(btn => {
+                    btn.disabled = true;
+                    if (btn.textContent === correct) {
+                        btn.classList.add('correct');
+                    } else if (btn.textContent === selected && selected !== correct) {
+                        btn.classList.add('wrong');
+                    }
+                });
+
+                if (selected === correct) {
+                    updateScore(10);
+                    updateStreak(true);
+                    correctAnswers++;
+                    showMessage('🎉 נכון! מעולה!', 'correct');
+                } else {
+                    updateStreak(false);
+                    showMessage(`❌ לא נכון. התשובה הנכונה: ${correct}`, 'wrong');
+                }
+
+                setTimeout(() => {
+                    currentQuestion++;
+                    showVocabQuestion();
+                }, 2000);
+            };
+        }
+
+        function getCategoryName(category) {
+            const categories = {
+                numbers: 'מספרים',
+                months: 'חודשים',
+                rooms: 'חדרים',
+                verbs: 'פעלים',
+                adjectives: 'שמות תואר',
+                time: 'זמן',
+                places: 'מקומות',
+                music: 'מוזיקה',
+                school: 'בית ספר',
+                food: 'אוכל',
+                objects: 'חפצים'
+            };
+            return categories[category] || category;
+        }
+
+        function startPositive() {
+            document.getElementById('menu').style.display = 'none';
+            const gameArea = document.getElementById('gameArea');
+            gameArea.style.display = 'block';
+            
+            const questions = [
+                { sentence: "I ___ happy.", answer: "am", options: ["am", "is", "are"] },
+                { sentence: "He ___ a student.", answer: "is", options: ["am", "is", "are"] },
+                { sentence: "They ___ from Israel.", answer: "are", options: ["am", "is", "are"] },
+                { sentence: "She ___ beautiful.", answer: "is", options: ["am", "is", "are"] },
+                { sentence: "We ___ ready.", answer: "are", options: ["am", "is", "are"] },
+                { sentence: "It ___ a cat.", answer: "is", options: ["am", "is", "are"] },
+                { sentence: "You ___ nice.", answer: "are", options: ["am", "is", "are"] },
+                { sentence: "The dog ___ big.", answer: "is", options: ["am", "is", "are"] },
+                { sentence: "I ___ ten years old.", answer: "am", options: ["am", "is", "are"] },
+                { sentence: "My parents ___ at home.", answer: "are", options: ["am", "is", "are"] }
+            ];
+
+            currentQuestion = 0;
+            correctAnswers = 0;
+
+            function showPositiveQuestion() {
+                if (currentQuestion >= questions.length) {
+                    showCelebration();
+                    return;
+                }
+
+                const q = questions[currentQuestion];
+                gameArea.innerHTML = `
+                    <button class="back-btn" onclick="backToMenu()">⬅ חזרה</button>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${(currentQuestion / questions.length) * 100}%">
+                            ${currentQuestion} / ${questions.length}
+                        </div>
+                    </div>
+                    <div class="question-card">
+                        <div class="hint-box">
+                            <div class="hint-title">💡 זכור!</div>
+                            I = am | He/She/It = is | You/We/They = are
+                        </div>
+                        <div class="question-text english-text">${q.sentence}</div>
+                        <p style="text-align: center; color: #666; margin: 10px 0;">השלם את המשפט עם הפועל הנכון</p>
+                        <div class="options">
+                            ${q.options.map(opt => `
+                                <button class="option-btn" onclick="checkPositive('${opt}', '${q.answer}')">${opt}</button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            showPositiveQuestion();
+            window.checkPositive = function(selected, correct) {
+                const buttons = document.querySelectorAll('.option-btn');
+                buttons.forEach(btn => {
+                    btn.disabled = true;
+                    if (btn.textContent === correct) {
+                        btn.classList.add('correct');
+                    } else if (btn.textContent === selected && selected !== correct) {
+                        btn.classList.add('wrong');
+                    }
+                });
+
+                if (selected === correct) {
+                    updateScore(10);
+                    updateStreak(true);
+                    correctAnswers++;
+                    showMessage('🎉 מצוין! התשובה נכונה!', 'correct');
+                } else {
+                    updateStreak(false);
+                    showMessage(`❌ לא נכון. התשובה הנכונה: ${correct}`, 'wrong');
+                }
+
+                setTimeout(() => {
+                    currentQuestion++;
+                    showPositiveQuestion();
+                }, 2000);
+            };
+        }
+
+        function startNegative() {
+            document.getElementById('menu').style.display = 'none';
+            const gameArea = document.getElementById('gameArea');
+            gameArea.style.display = 'block';
+            
+            const questions = [
+                { sentence: "I ___ happy.", answer: "am not", options: ["am not", "isn't", "aren't"] },
+                { sentence: "He ___ a teacher.", answer: "isn't", options: ["am not", "isn't", "aren't"] },
+                { sentence: "They ___ from America.", answer: "aren't", options: ["am not", "isn't", "aren't"] },
+                { sentence: "She ___ in the pool.", answer: "isn't", options: ["am not", "isn't", "aren't"] },
+                { sentence: "We ___ ready.", answer: "aren't", options: ["am not", "isn't", "aren't"] },
+                { sentence: "It ___ a big dog.", answer: "isn't", options: ["am not", "isn't", "aren't"] },
+                { sentence: "You ___ late.", answer: "aren't", options: ["am not", "isn't", "aren't"] },
+                { sentence: "The book ___ new.", answer: "isn't", options: ["am not", "isn't", "aren't"] },
+                { sentence: "I ___ tired.", answer: "am not", options: ["am not", "isn't", "aren't"] },
+                { sentence: "My friends ___ at school.", answer: "aren't", options: ["am not", "isn't", "aren't"] }
+            ];
+
+            currentQuestion = 0;
+            correctAnswers = 0;
+
+            function showNegativeQuestion() {
+                if (currentQuestion >= questions.length) {
+                    showCelebration();
+                    return;
+                }
+
+                const q = questions[currentQuestion];
+                gameArea.innerHTML = `
+                    <button class="back-btn" onclick="backToMenu()">⬅ חזרה</button>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${(currentQuestion / questions.length) * 100}%">
+                            ${currentQuestion} / ${questions.length}
+                        </div>
+                    </div>
+                    <div class="question-card">
+                        <div class="hint-box">
+                            <div class="hint-title">💡 זכור!</div>
+                            I = am not | He/She/It = isn't | You/We/They = aren't
+                        </div>
+                        <div class="question-text english-text">${q.sentence}</div>
+                        <p style="text-align: center; color: #666; margin: 10px 0;">השלם את המשפט בשלילה</p>
+                        <div class="options">
+                            ${q.options.map(opt => `
+                                <button class="option-btn" onclick="checkNegative('${opt}', '${q.answer}')">${opt}</button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            showNegativeQuestion();
+            window.checkNegative = function(selected, correct) {
+                const buttons = document.querySelectorAll('.option-btn');
+                buttons.forEach(btn => {
+                    btn.disabled = true;
+                    if (btn.textContent === correct) {
+                        btn.classList.add('correct');
+                    } else if (btn.textContent === selected && selected !== correct) {
+                        btn.classList.add('wrong');
+                    }
+                });
+
+                if (selected === correct) {
+                    updateScore(10);
+                    updateStreak(true);
+                    correctAnswers++;
+                    showMessage('🎉 כל הכבוד! נכון!', 'correct');
+                } else {
+                    updateStreak(false);
+                    showMessage(`❌ טעות. התשובה: ${correct}`, 'wrong');
+                }
+
+                setTimeout(() => {
+                    currentQuestion++;
+                    showNegativeQuestion();
+                }, 2000);
+            };
+        }
+
+        function startQuestions() {
+            document.getElementById('menu').style.display = 'none';
+            const gameArea = document.getElementById('gameArea');
+            gameArea.style.display = 'block';
+            
+            const questions = [
+                { question: "___ you happy?", answer: "Are", options: ["Am", "Is", "Are"] },
+                { question: "___ he a student?", answer: "Is", options: ["Am", "Is", "Are"] },
+                { question: "___ they from Israel?", answer: "Are", options: ["Am", "Is", "Are"] },
+                { question: "___ she beautiful?", answer: "Is", options: ["Am", "Is", "Are"] },
+                { question: "___ I late?", answer: "Am", options: ["Am", "Is", "Are"] },
+                { question: "___ it a cat?", answer: "Is", options: ["Am", "Is", "Are"] },
+                { question: "___ we ready?", answer: "Are", options: ["Am", "Is", "Are"] },
+                { question: "___ the dog big?", answer: "Is", options: ["Am", "Is", "Are"] },
+                { question: "___ you ten years old?", answer: "Are", options: ["Am", "Is", "Are"] },
+                { question: "___ I in the classroom?", answer: "Am", options: ["Am", "Is", "Are"] }
+            ];
+
+            currentQuestion = 0;
+            correctAnswers = 0;
+
+            function showQuestionQuestion() {
+                if (currentQuestion >= questions.length) {
+                    showCelebration();
+                    return;
+                }
+
+                const q = questions[currentQuestion];
+                gameArea.innerHTML = `
+                    <button class="back-btn" onclick="backToMenu()">⬅ חזרה</button>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${(currentQuestion / questions.length) * 100}%">
+                            ${currentQuestion} / ${questions.length}
+                        </div>
+                    </div>
+                    <div class="question-card">
+                        <div class="hint-box">
+                            <div class="hint-title">💡 זכור!</div>
+                            בשאלות הפועל בא לפני הנושא: Am I...? | Is he/she/it...? | Are you/we/they...?
+                        </div>
+                        <div class="question-text english-text">${q.question}</div>
+                        <p style="text-align: center; color: #666; margin: 10px 0;">השלם את השאלה</p>
+                        <div class="options">
+                            ${q.options.map(opt => `
+                                <button class="option-btn" onclick="checkQuestion('${opt}', '${q.answer}')">${opt}</button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            showQuestionQuestion();
+            window.checkQuestion = function(selected, correct) {
+                const buttons = document.querySelectorAll('.option-btn');
+                buttons.forEach(btn => {
+                    btn.disabled = true;
+                    if (btn.textContent === correct) {
+                        btn.classList.add('correct');
+                    } else if (btn.textContent === selected && selected !== correct) {
+                        btn.classList.add('wrong');
+                    }
+                });
+
+                if (selected === correct) {
+                    updateScore(10);
+                    updateStreak(true);
+                    correctAnswers++;
+                    showMessage('🎉 יפה מאוד! תשובה נכונה!', 'correct');
+                } else {
+                    updateStreak(false);
+                    showMessage(`❌ לא מדויק. התשובה: ${correct}`, 'wrong');
+                }
+
+                setTimeout(() => {
+                    currentQuestion++;
+                    showQuestionQuestion();
+                }, 2000);
+            };
+        }
+
+        function startWriting() {
+            document.getElementById('menu').style.display = 'none';
+            const gameArea = document.getElementById('gameArea');
+            gameArea.style.display = 'block';
+            
+            const exercises = [
+                { 
+                    description: "תמונה של סלון גדול",
+                    image: "🏠",
+                    positive: "The living room is big",
+                    negative: "The living room isn't small"
+                },
+                { 
+                    description: "תמונה של ילד שמח בבריכה",
+                    image: "🏊",
+                    positive: "The boy is happy",
+                    negative: "The boy isn't sad"
+                },
+                { 
+                    description: "תמונה של שתי חתולים על הספה",
+                    image: "🐱🐱",
+                    positive: "The cats are on the sofa",
+                    negative: "The cats aren't under the sofa"
+                },
+                { 
+                    description: "תמונה של ילדה עם גיטרה",
+                    image: "🎸",
+                    positive: "The girl is with a guitar",
+                    negative: "The girl isn't with a piano"
+                },
+                { 
+                    description: "תמונה של בית ספר גדול",
+                    image: "🏫",
+                    positive: "The school is big",
+                    negative: "The school isn't small"
+                }
+            ];
+
+            currentQuestion = 0;
+            correctAnswers = 0;
+
+            function showWritingExercise() {
+                if (currentQuestion >= exercises.length) {
+                    showCelebration();
+                    return;
+                }
+
+                const ex = exercises[currentQuestion];
+                gameArea.innerHTML = `
+                    <button class="back-btn" onclick="backToMenu()">⬅ חזרה</button>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${(currentQuestion / exercises.length) * 100}%">
+                            ${currentQuestion} / ${exercises.length}
+                        </div>
+                    </div>
+                    <div class="question-card">
+                        <div class="hint-box">
+                            <div class="hint-title">💡 טיפ לכתיבה</div>
+                            כתוב משפט על התמונה עם הפועל TO BE (is/are/am) בחיוב או בשלילה
+                        </div>
+                        <div style="text-align: center; font-size: 5em; margin: 20px 0;">${ex.image}</div>
+                        <div class="question-text">${ex.description}</div>
+                        <p style="text-align: center; color: #666;">כתוב משפט על התמונה:</p>
+                        <input type="text" class="input-answer" id="writingAnswer" placeholder="Write your sentence here..." dir="ltr">
+                        <button class="submit-btn" onclick="checkWriting()">בדוק תשובה</button>
+                        <div id="writingFeedback"></div>
+                    </div>
+                `;
+            }
+
+            showWritingExercise();
+            window.checkWriting = function() {
+                const answer = document.getElementById('writingAnswer').value.trim().toLowerCase();
+                const ex = exercises[currentQuestion];
+                const feedbackDiv = document.getElementById('writingFeedback');
+                
+                const isCorrectPositive = answer.includes('is') || answer.includes('are') || answer.includes('am');
+                const isCorrectNegative = answer.includes("isn't") || answer.includes("aren't") || answer.includes("am not");
+                
+                if (answer && (isCorrectPositive || isCorrectNegative)) {
+                    updateScore(15);
+                    updateStreak(true);
+                    correctAnswers++;
+                    feedbackDiv.innerHTML = `
+                        <div class="feedback correct" style="display: block;">
+                            🎉 מעולה! כתבת משפט נכון!<br>
+                            דוגמאות למשפטים טובים:<br>
+                            חיוב: ${ex.positive}<br>
+                            שלילה: ${ex.negative}
+                        </div>
+                    `;
+                } else {
+                    updateStreak(false);
+                    feedbackDiv.innerHTML = `
+                        <div class="feedback wrong" style="display: block;">
+                            ❌ נסה שוב! וודא שהשתמשת בפועל TO BE<br>
+                            דוגמאות:<br>
+                            ${ex.positive}<br>
+                            ${ex.negative}
+                        </div>
+                    `;
+                }
+
+                setTimeout(() => {
+                    currentQuestion++;
+                    showWritingExercise();
+                }, 4000);
+            };
+        }
+
+        function startReading() {
+            document.getElementById('menu').style.display = 'none';
+            const gameArea = document.getElementById('gameArea');
+            gameArea.style.display = 'block';
+            
+            const text = `My name is David. I am ten years old. I am from Israel. I am a student at a big school. My classroom is on the second floor. I have a hobby. I play the guitar. My guitar is beautiful. I am happy.`;
+            
+            const questions = [
+                { q: "What is the boy's name?", answer: "David", options: ["David", "Dan", "Daniel", "Dani"] },
+                { q: "How old is he?", answer: "ten", options: ["nine", "ten", "eleven", "eight"] },
+                { q: "Where is he from?", answer: "Israel", options: ["Israel", "America", "England", "Italy"] },
+                { q: "What is his hobby?", answer: "playing the guitar", options: ["playing the guitar", "playing the piano", "singing", "dancing"] },
+                { q: "Where is his classroom?", answer: "second floor", options: ["first floor", "second floor", "third floor", "fourth floor"] }
+            ];
+
+            currentQuestion = 0;
+            correctAnswers = 0;
+
+            function showReadingQuestion() {
+                if (currentQuestion >= questions.length) {
+                    showCelebration();
+                    return;
+                }
+
+                const q = questions[currentQuestion];
+                gameArea.innerHTML = `
+                    <button class="back-btn" onclick="backToMenu()">⬅ חזרה</button>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${(currentQuestion / questions.length) * 100}%">
+                            ${currentQuestion} / ${questions.length}
+                        </div>
+                    </div>
+                    <div class="question-card">
+                        <div class="hint-box">
+                            <div class="hint-title">📖 קרא את הטקסט</div>
+                            <div style="direction: ltr; text-align: left; margin-top: 10px; line-height: 1.8;">
+                                ${text}
+                            </div>
+                        </div>
+                        <div class="question-text english-text">${q.q}</div>
+                        <div class="options">
+                            ${q.options.map(opt => `
+                                <button class="option-btn" onclick="checkReading('${opt}', '${q.answer}')">${opt}</button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            showReadingQuestion();
+            window.checkReading = function(selected, correct) {
+                const buttons = document.querySelectorAll('.option-btn');
+                buttons.forEach(btn => {
+                    btn.disabled = true;
+                    if (btn.textContent === correct) {
+                        btn.classList.add('correct');
+                    } else if (btn.textContent === selected && selected !== correct) {
+                        btn.classList.add('wrong');
+                    }
+                });
+
+                if (selected === correct) {
+                    updateScore(15);
+                    updateStreak(true);
+                    correctAnswers++;
+                    showMessage('🎉 קראת נכון! מצוין!', 'correct');
+                } else {
+                    updateStreak(false);
+                    showMessage(`❌ לא נכון. קרא שוב את הטקסט. התשובה: ${correct}`, 'wrong');
+                }
+
+                setTimeout(() => {
+                    currentQuestion++;
+                    showReadingQuestion();
+                }, 2500);
+            };
+        }
+
+        function showCelebration() {
+            document.getElementById('finalScore').textContent = score;
+            document.getElementById('celebration').style.display = 'block';
+        }
+
+        function backToMenu() {
+            document.getElementById('menu').style.display = 'grid';
+            document.getElementById('gameArea').style.display = 'none';
+            document.getElementById('gameArea').innerHTML = '';
+            document.getElementById('celebration').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
